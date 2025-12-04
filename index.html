@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Портфолио разработчика</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #0ea5e9;
+    --primary-dark: #0284c7;
+    --bg: #0d1117;
+    --card: #161b22;
+    --text: #e6edf3;
+    --accent: #22d3ee;
+}
+
+body {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+header {
+    padding: 90px 25px;
+    text-align: center;
+    background: linear-gradient(135deg, #0c0f14, #111827, #1e293b);
+    animation: bgmove 15s infinite alternate ease;
+}
+
+@keyframes bgmove { 0% { background-position: 0% } 100% { background-position: 100% } }
+
+header h1 {
+    font-size: 52px;
+    margin: 0;
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(34,211,238,0.3);
+    animation: fadeInDown 1.5s ease;
+}
+
+@keyframes fadeInDown { 0% { opacity: 0; transform: translateY(-40px); } 100% { opacity:1; transform: translateY(0); } }
+
+header p {
+    opacity: 0.9;
+    font-size: 20px;
+    margin-top: 10px;
+    animation: fadeInUp 1.5s ease;
+}
+
+@keyframes fadeInUp { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity:1; transform: translateY(0); } }
+
+.btn {
+    background: var(--primary);
+    color: #000;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .3s;
+    box-shadow: 0 0 15px rgba(14,165,233,.6);
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 20px rgba(14,165,233,.9);
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.profile-card {
+    display: flex;
+    gap: 30px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 1.7s ease;
+}
+
+@media(max-width: 768px) {
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+}
+
+.profile-card img {
+    width: 220px;
+    height: 220px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 20px rgba(14,165,233,0.4);
+    transition: .3s;
+}
+
+.profile-card img:hover {
+    transform: scale(1.07) rotate(1deg);
+}
+
+h2 {
+    border-left: 5px solid var(--primary);
+    padding-left: 12px;
+    font-size: 30px;
+    margin-top: 40px;
+}
+
+.skills span {
+    display: inline-block;
+    padding: 10px 16px;
+    margin: 6px;
+    background: #0ea5e933;
+    color: var(--accent);
+    border: 1px solid #0ea5e966;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.skills span:hover {
+    transform: scale(1.15);
+    background: #0ea5e955;
+    box-shadow: 0 0 15px rgba(34,211,238,.4);
+}
+
+.project-card {
+    background: var(--card);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 16px;
+    transition: .3s;
+    border: 1px solid #ffffff0e;
+    box-shadow: 0 10px 20px rgba(0,0,0,.4);
+    position: relative;
+}
+
+.project-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0,0,0,.6);
+}
+
+.github-btn {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: var(--accent);
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.github-btn:hover {
+    background: #0891b2;
+    transform: translateY(-2px);
+}
+
+#editModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 18px;
+    width: 450px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.6);
+}
+
+input, textarea {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid #1f2937;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #0a0f16;
+    margin-top: 40px;
+    box-shadow: 0 -10px 20px rgba(0,0,0,0.6);
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<header>
+    <h1 id="profileName">Olzhas Baimakan</h1>
+    <p id="profileAbout">Краткое описание появится здесь</p>
+    <button class="btn" onclick="openEdit()">Редактировать профиль</button>
+</header>
+
+<div class="container">
+
+    <!-- PROFILE -->
+    <div class="profile-card">
+        <img id="profilePhoto" src="https://picsum.photos/500" alt="">
+        <div>
+            <h2>Обо мне</h2>
+            <p id="profileInfo">Описание…</p>
+
+            <h3>GitHub:</h3>
+            <a id="githubLink" href="https://github.com/Olzhas0077" target="_blank">
+                https://github.com/Olzhas0077
+            </a><br><br>
+
+            <h3>PDF резюме:</h3>
+            <a id="resumeLink" href="resume_olzhas_baimakan.pdf" target="_blank">Скачать резюме</a>
+        </div>
+    </div>
+
+    <h2>Навыки</h2>
+    <div id="skillsList" class="skills"></div>
+
+    <h2>Мои проекты</h2>
+    <div id="projects"></div>
+
+    <h3>Добавить проект</h3>
+    <input id="projectName" placeholder="Название проекта">
+    <textarea id="projectDesc" placeholder="Описание проекта"></textarea>
+    <input id="projectGit" placeholder="GitHub ссылка">
+    <button class="btn" onclick="addProject()">Добавить</button>
+
+</div>
+
+<!-- MODAL -->
+<div id="editModal">
+    <div class="modal">
+        <h3>Редактировать профиль</h3>
+
+        <label>Имя</label>
+        <input id="fName">
+
+        <label>Описание</label>
+        <textarea id="fAbout"></textarea>
+
+        <label>Информация</label>
+        <textarea id="fInfo"></textarea>
+
+        <label>Фото URL</label>
+        <input id="fPhoto">
+
+        <label>Навыки</label>
+        <input id="fSkills">
+
+        <label>GitHub URL</label>
+        <input id="fGithub">
+
+        <label>PDF резюме URL</label>
+        <input id="fResume">
+
+        <button class="btn" onclick="saveProfile()">Сохранить</button>
+        <button class="btn" style="background:#475569" onclick="closeEdit()">Отмена</button>
+    </div>
+</div>
+
+<footer>Портфолио разработчика © 2025</footer>
+
+<script>
+/* DEFAULT DATA */
+const defaultData = {
+    name: "Olzhas Baimakan",
+    about: "Краткое описание…",
+    info: "Подробная информация…",
+    photo: "https://picsum.photos/500",
+    skills: "HTML, CSS, JS, Python",
+    github: "https://github.com/Olzhas0077",
+    resume: "resume_olzhas_baimakan.pdf",
+    projects: [
+        {
+            name: "Проект 1",
+            desc: "Ссылка на первый проект",
+            git: "https://olzhas0077.github.io/olzhas7474747/"
+        },
+        {
+            name: "Проект 2",
+            desc: "Ссылка на второй проект",
+            git: "https://olzhas0077.github.io/olzhas045678/"
+        }
+    ]
+};
+
+if (!localStorage.profileData)
+    localStorage.profileData = JSON.stringify(defaultData);
+
+let data = JSON.parse(localStorage.profileData);
+
+/* RENDER */
+function render() {
+    profileName.innerText = data.name;
+    profileAbout.innerText = data.about;
+    profileInfo.innerText = data.info;
+    profilePhoto.src = data.photo;
+    githubLink.href = data.github;
+    resumeLink.href = data.resume;
+
+    skillsList.innerHTML = data.skills
+        .split(",")
+        .map(s => `<span>${s.trim()}</span>`)
+        .join("");
+
+    projects.innerHTML = data.projects
+        .map(p => `
+            <div class="project-card">
+                <a href="${p.git}" class="github-btn" target="_blank">GitHub</a>
+                <h3>${p.name}</h3>
+                <p>${p.desc}</p>
+            </div>
+        `)
+        .join("");
+}
+
+render();
+
+/* MODAL */
+function openEdit() {
+    editModal.style.display = "flex";
+    fName.value = data.name;
+    fAbout.value = data.about;
+    fInfo.value = data.info;
+    fPhoto.value = data.photo;
+    fSkills.value = data.skills;
+    fGithub.value = data.github;
+    fResume.value = data.resume;
+}
+function closeEdit() {
+    editModal.style.display = "none";
+}
+
+function saveProfile() {
+    data.name = fName.value;
+    data.about = fAbout.value;
+    data.info = fInfo.value;
+    data.photo = fPhoto.value;
+    data.skills = fSkills.value;
+    data.github = fGithub.value;
+    data.resume = fResume.value;
+
+    localStorage.profileData = JSON.stringify(data);
+    closeEdit();
+    render();
+}
+
+/* ADD PROJECT */
+function addProject() {
+    if (!projectName.value.trim()) return alert("Название проекта обязательно");
+
+    data.projects.push({
+        name: projectName.value,
+        desc: projectDesc.value,
+        git: projectGit.value
+    });
+
+    projectName.value = "";
+    projectDesc.value = "";
+    projectGit.value = "";
+
+    localStorage.profileData = JSON.stringify(data);
+    render();
+}
+</script>
+
+</body>
+</html>
